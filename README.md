@@ -45,3 +45,7 @@ Muammola bo'sa yozila
 
 Ikkala sahifaning dizayni ham tayyor.
 Branch: bilol
+
+
+Mainga push qilindi- Teamlead
+Qoganlayam tezlashila
