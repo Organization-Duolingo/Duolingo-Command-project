@@ -17,3 +17,12 @@ You can also try [the experimental native React Compiler support in plugin-react
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+
+
+
+https://stitch.google.com/projects/8422938911954870563
+
+shu linkga kirila contextni qilib beraman  kim nimani oladi bo'lvolila hamma kutubxonala o'rnatilagn 
+sho'tga yozvorila hamma branch ochib o'zini shoxiga push qilila oldin maindan pull qivolila  tepadigi linkdan kirilia
