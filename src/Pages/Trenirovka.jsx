@@ -1,25 +1,34 @@
+import { useSearchParams } from "react-router-dom";
+import { FaArrowLeft } from "react-icons/fa";
+import Xatolar, { MistakeCount } from "./Xatolar";
+import Tinglash from "./Tinglash";
+import Gapirish from "./Gapirish";
+import Lugat from "./Lugat";
 import { FaKiwiBird, FaExclamationCircle, FaAssistiveListeningSystems, FaMicrophone, FaBookOpen, FaFire, FaGem, FaHeart } from "react-icons/fa";
 
 const skills = [
     {
+        page: "xatolar",
         icon: <FaExclamationCircle className="text-[#ff4b4b]" />,
-        label: "12 ошибок",
         title: "Работа над ошибками",
         description: "Повторите фразы, в которых были неточности.",
     },
     {
+        page: "tinglash",
         icon: <FaAssistiveListeningSystems className="text-[#1cb0f6]" />,
         label: "АУДИО",
         title: "Аудирование",
         description: "Тренируйте понимание английской речи на слух.",
     },
     {
+        page: "gapirish",
         icon: <FaMicrophone className="text-[#58cc02]" />,
         label: "РЕЧЬ",
         title: "Разговорная практика",
         description: "Произносите диалоги и проверяйте акцент.",
     },
     {
+        page: "lugat",
         icon: <FaBookOpen className="text-[#ffc800]" />,
         label: "120 слов",
         title: "Словарь",
@@ -46,7 +55,7 @@ function DailyReview() {
     );
 }
 
-function PersonalSkills() {
+function PersonalSkills({ onOpen }) {
     return (
         <section>
             <h2 className="mb-[20px] text-[22px] font-extrabold sm:text-[26px]">Персональные навыки</h2>
@@ -54,11 +63,20 @@ function PersonalSkills() {
                 {skills.map((skill) => (
                     <div
                         key={skill.title}
+                        role="button"
+                        tabIndex={0}
+                        onClick={() => onOpen(skill.page)}
+                        onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                                event.preventDefault();
+                                onOpen(skill.page);
+                            }
+                        }}
                         className="cursor-pointer rounded-[20px] border-[2px] border-[#e5e5e5] bg-white p-[28px] shadow-[0_3px_0_#e5e5e5] transition-all duration-200 hover:-translate-y-[2px] hover:bg-[#f7f7f7] hover:shadow-[0_5px_0_#e5e5e5]"
                     >
                         <div className="mb-[20px] flex items-start justify-between text-[42px]">
                             {skill.icon}
-                            <span className="text-[14px] font-extrabold text-[#888888]">{skill.label}</span>
+                            <span className="text-[14px] font-extrabold text-[#888888]">{skill.label || <MistakeCount />}</span>
                         </div>
                         <h3 className="text-[20px] font-extrabold leading-tight">{skill.title}</h3>
                         <p className="mt-[8px] text-[16px] leading-[23px] text-[#777777]">{skill.description}</p>
@@ -91,7 +109,35 @@ function WeakTopics() {
     );
 }
 
+const pages = { xatolar: Xatolar, tinglash: Tinglash, gapirish: Gapirish, lugat: Lugat };
+
 export default function Trenirovka() {
+    const [params, setParams] = useSearchParams();
+    const skill = skills.find(item => item.page === params.get("mashq"));
+
+    function openPage(page) {
+        const next = new URLSearchParams(params);
+        if (page) next.set("mashq", page);
+        else next.delete("mashq");
+        setParams(next, { replace: !page });
+        window.scrollTo(0, 0);
+    }
+
+    if (skill) {
+        const Page = pages[skill.page];
+        return (
+            <main className="mx-auto min-h-screen max-w-[800px] bg-white px-[14px] py-[24px] text-[#3c3c3c] [overflow-wrap:anywhere] sm:px-[24px] md:py-[32px] lg:px-[36px] xl:py-[48px]">
+                <button onClick={() => openPage()} className="flex cursor-pointer items-center gap-[10px] font-black text-[#777777] hover:text-[#1cb0f6]">
+                    <FaArrowLeft /> НАЗАД
+                </button>
+                <h1 className="my-[20px] flex items-center gap-[12px] text-[24px] font-black">
+                    <span className="shrink-0">{skill.icon}</span>{skill.title}
+                </h1>
+                <Page onFinish={() => openPage()} />
+            </main>
+        );
+    }
+
     return (
         <>
             <main className="min-h-screen bg-white text-[#3c3c3c]">
@@ -99,7 +145,7 @@ export default function Trenirovka() {
                 <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-[28px] px-[16px] py-[24px] md:px-[32px] lg:grid-cols-[13fr_7fr] xl:gap-[40px] xl:py-[36px]">
                     <div className="flex min-w-0 flex-col gap-[30px]">
                         <DailyReview />
-                        <PersonalSkills />
+                        <PersonalSkills onOpen={openPage} />
                     </div>
                     <aside className="flex min-w-0 flex-col gap-[20px]">
                         <div className="flex items-center justify-around py-[12px] text-[16px] font-extrabold">
