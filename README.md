@@ -35,3 +35,13 @@ Ibhorim sizga- Интерактивный урок bilan Урок пройден
 Qoganini man qivoraman 
 Ertagacha tugatishga harakat qilila 
 Muammola bo'sa yozila
+
+
+
+### Bilol — Bajarilgan ishlar ✅
+
+- ✅ Trenirovka.jsx — mashqlar, lug‘at, audio mashqlar va xatolar ustida ishlash bo‘limlari tayyor.
+- ✅ Reytinglar.jsx — foydalanuvchilar reytingi, ligalar, XP va statistika bo‘limlari tayyor.
+
+Ikkala sahifaning dizayni ham tayyor.
+Branch: bilol
