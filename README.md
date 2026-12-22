@@ -25,4 +25,13 @@ If you are developing a production application, we recommend using TypeScript wi
 https://stitch.google.com/projects/8422938911954870563
 
 shu linkga kirila contextni qilib beraman  kim nimani oladi bo'lvolila hamma kutubxonala o'rnatilagn 
-sho'tga yozvorila hamma branch ochib o'zini shoxiga push qilila oldin maindan pull qivolila  tepadigi linkdan kirilia
+sho'tga yozvorila hamma branch ochib o'zini shoxiga push qilila oldin maindan pull qivolila  tepadigi linkdan kirilia  LOGOKALARI ishlasin faqat!!! AI -ishlatmaslikka harakat qilila
+
+
+Trenirovka,Reytingla- Bilolga
+Profil-Muhammadyusufga logikalari ishlasin bosilganda boshga pagelalga o'tsin
+Ibhorim sizga- Интерактивный урок bilan Урок пройден! shuni qilin savollari ko'pro bo'sin duolingoga kirib savollarini ko'rin 
+
+Qoganini man qivoraman 
+Ertagacha tugatishga harakat qilila 
+Muammola bo'sa yozila
