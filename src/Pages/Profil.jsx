@@ -47,10 +47,7 @@ const Profil = () => {
         { rank: 5, name: "Дильноза Н.", avatar: "ДН", streak: "Серия 7 дней", xp: 615, color: "bg-[#eeeeee] text-[#777777]" },
         { rank: 11, name: "Игорь П.", avatar: "ИП", streak: "Серия 3 дня", xp: 410, color: "bg-[#eeeeee] text-[#777777]" },
     ]);
-    const [newFirstName, setNewFirstName] = useState("Сардор");
-    const [newLastName, setNewLastName] = useState("Азимов");
-    const [isEditing, setIsEditing] = useState(false);
-
+    
     return (
         <div className="min-h-screen bg-white text-[#1f2a1a]">
             <div className="mx-auto flex max-w-[1280px] flex-col md:flex-row">
@@ -66,9 +63,7 @@ const Profil = () => {
                             </div>
 
                             <div className="flex-1">
-                                <h1 className="text-xl font-extrabold">
-                                    {newFirstName} {newLastName}
-                                </h1>
+                                <h1 className="text-xl font-extrabold">{user.name}</h1>
                                 <p className="text-xs text-gray-500">{user.username}</p>
 
                                 <div className="mt-2 flex flex-wrap gap-2 text-[11px] font-bold">
@@ -81,10 +76,7 @@ const Profil = () => {
                                 </div>
                             </div>
 
-                            <button
-                                onClick={() => setIsEditing(true)}
-                                className="rounded-xl border-2 border-[#00668a] px-4 py-2 text-xs font-bold text-[#00668a] transition hover:bg-[#00668a] hover:text-white"
-                            >
+                            <button className="rounded-xl border border-gray-200 px-3 py-2 text-xs font-bold text-[#00668a]">
                                 ✏️ Изменить
                             </button>
                         </header>
@@ -223,88 +215,6 @@ const Profil = () => {
 
                 </div>
             </div>
-            {isEditing && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-
-                    <div className="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
-
-                        <div className="mb-6 flex items-center justify-between">
-                            <h2 className="text-xl font-extrabold text-gray-800">
-                                Редактировать профиль
-                            </h2>
-
-                            <button
-                                onClick={() => setIsEditing(false)}
-                                className="rounded-full bg-gray-100 px-3 py-2 text-gray-500 hover:bg-red-100 hover:text-red-500"
-                            >
-                                ✕
-                            </button>
-                        </div>
-
-                        <div className="mb-6 flex flex-col items-center">
-                            <img
-                                src={avatar}
-                                alt="Sardor"
-                                className="h-20 w-20 rounded-full border-4 border-[#00668a] object-cover"
-                            />
-
-                            <p className="mt-2 text-sm font-bold text-gray-500">
-                                Измените свои данные
-                            </p>
-                        </div>
-
-                        <div className="mb-4">
-                            <label className="mb-2 block text-sm font-bold text-gray-700">
-                                Имя
-                            </label>
-
-                            <input
-                                value={newFirstName}
-                                onChange={(e) => setNewFirstName(e.target.value)}
-                                placeholder="Имя"
-                                className="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3 outline-none transition focus:border-[#00668a] focus:bg-white"
-                            />
-                        </div>
-
-                        <div className="mb-6">
-                            <label className="mb-2 block text-sm font-bold text-gray-700">
-                                Фамилия
-                            </label>
-
-                            <input
-                                value={newLastName}
-                                onChange={(e) => setNewLastName(e.target.value)}
-                                placeholder="Фамилия"
-                                className="w-full rounded-xl border-2 border-gray-200 bg-gray-50 px-4 py-3 outline-none transition focus:border-[#00668a] focus:bg-white"
-                            />
-                        </div>
-
-                        <div className="flex gap-3">
-                            <button
-                                onClick={() => setIsEditing(false)}
-                                className="flex-1 rounded-xl border-2 border-gray-200 py-3 font-bold text-gray-500 transition hover:bg-gray-100"
-                            >
-                                Отмена
-                            </button>
-
-                            <button
-                                onClick={() => {
-                                    setUsers(users.map((u) =>
-                                        u.current
-                                            ? { ...u, name: `${newFirstName} ${newLastName} (Вы)` }
-                                            : u
-                                    ));
-                                    setIsEditing(false);
-                                }}
-                                className="flex-1 rounded-xl border-b-4 border-[#00445c] bg-[#00668a] py-3 font-bold text-white transition hover:bg-[#005575] active:border-b-0"
-                            >
-                                Сохранить
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
-            )}
         </div>
     );
 };
