@@ -83,7 +83,7 @@ function RatingInfo() {
                     Пройдите ещё один урок английского, чтобы обойти Елену и попасть в тройку лидеров.
                 </p>
                 <Link
-                    to="/talim"
+                    to="/home"
                     className="mt-[20px] flex h-[55px] w-full cursor-pointer items-center justify-center rounded-[15px] bg-[#2b6c00] text-center text-[17px] font-black text-white transition-all duration-200 hover:bg-[#245900] active:translate-y-[2px]"
                 >
                     НАЧАТЬ УРОК +15 XP

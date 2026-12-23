@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import PrivateRoute from "./Routes/PrivateRoute";
 import Home from "./Pages/Home";
+import Lugat from "./Pages/Lugat";
 import Login from "./Pages/Login";
 import Register from "./Pages/Register";
 import Profil from "./Pages/Profil";
@@ -27,6 +28,7 @@ export default function App() {
       >
         <Route index element={<Talim />} />
         <Route path="talim" element={<Talim />} />
+        <Route path="lugat" element={<Lugat />} />
         <Route path="profil" element={<Profil />} />
         <Route path="reytinglar" element={<Reytinglar />} />
         <Route path="shop" element={<Shop />} />

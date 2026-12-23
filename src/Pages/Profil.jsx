@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
-import Sidebar from "../Components/Sidebar";
 import avatar from "../assets/sardor.webp";
 
 const user = {
@@ -51,7 +50,6 @@ const Profil = () => {
     return (
         <div className="min-h-screen bg-white text-[#1f2a1a]">
             <div className="mx-auto flex max-w-[1280px] flex-col md:flex-row">
-                <Sidebar />
 
                 <div className="flex min-w-0 flex-1 flex-col gap-8 px-4 py-6 md:px-6 lg:flex-row">
                     <main className="min-w-0 flex-1">
