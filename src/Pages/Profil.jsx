@@ -33,7 +33,11 @@ const achievements = [
     { icon: "✅", title: "Снайпер", percent: "80%", level: 3, current: 8, total: 10, color: "#58cc02", text: "Завершите 10 уроков без единой ошибки" },
     { icon: "🔤", title: "Словарный запас", percent: "60%", level: 2, current: 120, total: 200, color: "#ffc800", text: "Изучите 200 новых английских слов" },
 ];
-
+const friends = [
+    { name: "Алина М.", avatar: "АМ", xp: 840, status: "В сети", color: "bg-[#2b6c00]", online: true },
+    { name: "Тимур К.", avatar: "ТК", xp: 790, status: "2 ч назад", color: "bg-[#00668a]" },
+    { name: "Дильноза Н.", avatar: "ДН", xp: 615, status: "Вчера", color: "bg-[#905a10]" },
+];
 const Profil = () => {
     return (
         <div className="min-h-screen bg-white text-[#1f2a1a]">
@@ -131,6 +135,49 @@ const Profil = () => {
                     </main>
 
                     <aside className="w-full shrink-0 lg:w-[300px]">
+                        <div className="flex justify-between px-2 text-sm font-extrabold">
+                            <span>🔥 {user.streak}</span>
+                            <span className="text-[#00668a]">💎 {user.gems}</span>
+                            <span className="text-[#c62828]">❤️ {user.hearts}</span>
+                        </div>
+
+                        <div className="mt-4 rounded-2xl border border-gray-200 p-4">
+                            <div className="flex justify-around border-b border-gray-200 text-[11px] font-bold uppercase">
+                                <span className="border-b-2 border-[#00668a] pb-2 text-[#00668a]">Подписки (4)</span>
+                                <span className="pb-2 text-gray-500">Друзья (6)</span>
+                            </div>
+
+                            {friends.map((f) => (
+                                <div key={f.name} className="mt-3 flex items-center gap-2">
+                                    <div className={`flex h-7 w-7 items-center justify-center rounded-full text-[10px] font-bold text-white ${f.color}`}>
+                                        {f.avatar}
+                                    </div>
+
+                                    <div className="flex-1 text-xs">
+                                        <p className="font-bold">{f.name}</p>
+                                        <p className="text-[10px] text-gray-500">{f.xp} XP</p>
+                                    </div>
+
+                                    <span className={`text-[10px] font-bold ${f.online ? "text-[#2b6c00]" : "text-gray-500"}`}>
+                                        {f.status}
+                                    </span>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="mt-4 rounded-2xl border border-gray-200 bg-[#f6f9f3] p-4">
+                            <h2 className="flex items-center justify-between text-sm font-extrabold">
+                                Пригласите друзей <span>👥</span>
+                            </h2>
+
+                            <p className="my-2 text-xs text-gray-600">
+                                Учите английский вместе и получайте +500 алмазов за каждого друга.
+                            </p>
+
+                            <button className="w-full rounded-xl border-b-4 border-[#1d4a00] bg-[#2b6c00] py-2 text-xs font-bold uppercase text-white">
+                                Пригласить
+                            </button>
+                        </div>
                     </aside>
 
                 </div>
