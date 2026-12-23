@@ -1,9 +1,9 @@
-import { FaTrophy, FaCheck, FaStar, FaPlay, FaGift, FaLock, FaBook, FaKiwiBird } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
+import { FaTrophy, FaCheck, FaStar, FaPlay, FaGift, FaLock, FaKiwiBird } from "react-icons/fa6";
 import Module from "../Components/Module";
 
 const done = "bg-[#ffc800] border-b-[4px] border-[#d9a600]";
 const locked = "bg-[#e8ede0] text-[#5c6356]";
-
 
 const lessons = [
     { name: "Приветствия", icon: <FaCheck />, style: done, move: "left-[0px]" },
@@ -56,13 +56,16 @@ function Path() {
 }
 
 export default function Talim() {
+    const navigate = useNavigate();
+
     return (
         <>
             <Module
                 number={1}
                 title="Знакомство и базовые фразы"
-                button={<><FaBook /> СПРАВОЧНИК</>}
+                button="СПРАВОЧНИК"
                 color="bg-[#2b6c00]"
+                onClick={() => navigate("/home/lugat")}
             />
             <Path />
             <hr className="mb-[15px] border-[#e5e5e5]" />
@@ -70,4 +73,3 @@ export default function Talim() {
         </>
     );
 }
-
