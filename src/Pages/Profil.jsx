@@ -39,6 +39,14 @@ const friends = [
     { name: "Дильноза Н.", avatar: "ДН", xp: 615, status: "Вчера", color: "bg-[#905a10]" },
 ];
 const Profil = () => {
+    const [users, setUsers] = useState([
+        { rank: 1, name: "Алина М.", avatar: "АМ", streak: "Серия 21 день", xp: 840, color: "bg-[#2b6c00] text-white" },
+        { rank: 2, name: "Тимур К.", avatar: "ТК", streak: "Серия 16 дней", xp: 790, color: "bg-[#00668a] text-white" },
+        { rank: 3, name: "Елена В.", avatar: "ЕВ", streak: "Серия 9 дней", xp: 755, color: "bg-[#905a35] text-white" },
+        { rank: 4, name: "Сардор Азимов (Вы)", avatar: "СА", streak: "Серия 14 дней", xp: 725, color: "bg-[#d9e9cd] text-[#507924]", current: true },
+        { rank: 5, name: "Дильноза Н.", avatar: "ДН", streak: "Серия 7 дней", xp: 615, color: "bg-[#eeeeee] text-[#777777]" },
+        { rank: 11, name: "Игорь П.", avatar: "ИП", streak: "Серия 3 дня", xp: 410, color: "bg-[#eeeeee] text-[#777777]" },
+    ]);
     return (
         <div className="min-h-screen bg-white text-[#1f2a1a]">
             <div className="mx-auto flex max-w-[1280px] flex-col md:flex-row">
@@ -177,6 +185,30 @@ const Profil = () => {
                             <button className="w-full rounded-xl border-b-4 border-[#1d4a00] bg-[#2b6c00] py-2 text-xs font-bold uppercase text-white">
                                 Пригласить
                             </button>
+                        </div>
+                        <div className="flex flex-col gap-3 mt-5">
+                            {users.map((user) => (
+                                <div
+                                    key={user.rank}
+                                    className={`flex items-center justify-between p-4 rounded-xl border ${user.current ? "bg-[#f3f8ef] border-[#b5d69c]" : "border-gray-200"
+                                        }`}
+                                >
+                                    <div className="flex items-center gap-3">
+                                        <h2 className="font-bold w-5">{user.rank}</h2>
+
+                                        <div className={`w-12 h-12 shrink-0 rounded-full flex items-center justify-center font-bold ${user.color}`}>
+                                            {user.avatar}
+                                        </div>
+
+                                        <div>
+                                            <h3 className="font-semibold">{user.name}</h3>
+                                            <p className="text-sm text-gray-500">{user.streak}</p>
+                                        </div>
+                                    </div>
+
+                                    <h3 className="font-bold whitespace-nowrap">{user.xp} XP</h3>
+                                </div>
+                            ))}
                         </div>
                     </aside>
 
