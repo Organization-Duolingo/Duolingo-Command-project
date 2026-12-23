@@ -18,6 +18,21 @@ const stats = [
     { icon: "🏅", value: "Золотая", label: "Текущая лига" },
     { icon: "🏆", value: "18", label: "Призовых мест" },
 ];
+const week = [
+    { day: "Пн", xp: 30, height: 38, color: "#58cc02" },
+    { day: "Вт", xp: 45, height: 53, color: "#58cc02" },
+    { day: "Ср", xp: 20, height: 28, color: "#e2ead9" },
+    { day: "Чт", xp: 60, height: 68, color: "#2b6c00" },
+    { day: "Пт", xp: 40, height: 48, color: "#58cc02" },
+    { day: "Сб", xp: 35, height: 43, color: "#58cc02" },
+    { day: "Вс", xp: 35, height: 43, color: "#00668a" },
+];
+
+const achievements = [
+    { icon: "🔥", title: "Энтузиаст", percent: "47%", level: 4, current: 14, total: 30, color: "#ff9600", text: "Достигните серии из 30 дней подряд" },
+    { icon: "✅", title: "Снайпер", percent: "80%", level: 3, current: 8, total: 10, color: "#58cc02", text: "Завершите 10 уроков без единой ошибки" },
+    { icon: "🔤", title: "Словарный запас", percent: "60%", level: 2, current: 120, total: 200, color: "#ffc800", text: "Изучите 200 новых английских слов" },
+];
 
 const Profil = () => {
     return (
@@ -62,6 +77,52 @@ const Profil = () => {
                                     <div>
                                         <p className="font-extrabold">{item.value}</p>
                                         <p className="text-xs text-gray-500">{item.label}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                        <section className="mt-6 rounded-2xl border border-gray-200 p-4">
+                            <div className="flex justify-between">
+                                <div>
+                                    <h2 className="font-extrabold">Опыт за неделю</h2>
+                                    <p className="text-xs text-gray-500">Среднее: 38 XP в день</p>
+                                </div>
+                                <p className="font-extrabold text-[#2b6c00]">265 XP</p>
+                            </div>
+
+                            <div className="mt-6 flex h-[110px] items-end justify-around">
+                                {week.map((d) => (
+                                    <div key={d.day} className="flex flex-col items-center gap-1 text-[11px] font-bold">
+                                        <span>{d.xp}</span>
+                                        <div className="w-6 rounded-t-lg" style={{ height: d.height, background: d.color }} />
+                                        <span>{d.day}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        <h2 className="mb-3 mt-6 font-extrabold">Достижения</h2>
+
+                        <div className="divide-y divide-gray-200 rounded-2xl border border-gray-200">
+                            {achievements.map((a) => (
+                                <div key={a.title} className="flex items-center gap-3 p-3">
+                                    <div className="flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl text-[10px] font-bold"
+                                        style={{ background: a.color }}>
+                                        {a.icon}
+                                        Ур. {a.level}
+                                    </div>
+
+                                    <div className="flex-1">
+                                        <div className="flex justify-between text-xs font-bold">
+                                            <h3>{a.title}</h3>
+                                            <span>{a.current}/{a.total}</span>
+                                        </div>
+
+                                        <div className="my-1 h-2 overflow-hidden rounded-full bg-[#e2ead9]">
+                                            <div className="h-full rounded-full" style={{ width: a.percent, background: a.color }} />
+                                        </div>
+
+                                        <p className="text-xs text-gray-500">{a.text}</p>
                                     </div>
                                 </div>
                             ))}
