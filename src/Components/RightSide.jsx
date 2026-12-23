@@ -53,7 +53,7 @@ function RightSide() {
         </span>
       </div>
 
-      <Card title="Золотая лига" right="РЕЙТИНГ" to="/reytinglar">
+      <Card title="Золотая лига" right="РЕЙТИНГ" to="/home/reytinglar">
         <div className="mb-[14px] flex items-center gap-[12px] rounded-[12px] bg-[#fff8e6] p-[12px] text-[13px] font-semibold text-[#4b4b4b]">
           <FaMedal className="shrink-0 text-[32px] text-[#ffc800]" />
           <p className="leading-snug">Вы на 4-м месте! Продолжайте, чтобы перейти в Сапфировую лигу.</p>
@@ -73,7 +73,7 @@ function RightSide() {
         </div>
       </Card>
 
-      <Card title="Задания на день" right="ВСЕ" to="/vazifalar">
+      <Card title="Задания на день" right="ВСЕ" to="/home/vazifalar">
         <div className="flex flex-col gap-[16px]">
           {tasks.map((task) => (
             <div key={task.name} className="flex items-center gap-[12px]">

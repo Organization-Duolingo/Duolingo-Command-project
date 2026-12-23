@@ -17,8 +17,17 @@ export default function Register() {
   const handleRegister = (e) => {
     e.preventDefault();
 
-    const newUser = { firstName, lastName, username, email, password };
     const users = JSON.parse(localStorage.getItem("users")) || [];
+    const exists = users.some(
+      (u) => u.email === email || u.username === username
+    );
+
+    if (exists) {
+      alert("Bunday email yoki username allaqachon ro'yxatdan o'tgan!");
+      return;
+    }
+
+    const newUser = { firstName, lastName, username, email, password };
     users.push(newUser);
     localStorage.setItem("users", JSON.stringify(users));
 
@@ -27,19 +36,23 @@ export default function Register() {
   };
 
   const handleGoogle = async () => {
-    const result = await signInWithPopup(auth, googleProvider);
-    const user = result.user;
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const user = result.user;
 
-    const newUser = {
-      firstName: user.displayName,
-      lastName: "",
-      username: user.email.split("@")[0],
-      email: user.email,
-      image: user.photoURL,
-    };
+      const newUser = {
+        firstName: user.displayName,
+        lastName: "",
+        username: user.email.split("@")[0],
+        email: user.email,
+        image: user.photoURL,
+      };
 
-    loginUser(newUser);
-    navigate("/home");
+      loginUser(newUser);
+      navigate("/home");
+    } catch (error) {
+      console.log("Google orqali ro'yxatdan o'tish bekor qilindi:", error.message);
+    }
   };
 
   return (

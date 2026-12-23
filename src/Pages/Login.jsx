@@ -30,19 +30,23 @@ export default function Login() {
   };
 
   const handleGoogle = async () => {
-    const result = await signInWithPopup(auth, googleProvider);
-    const user = result.user;
+    try {
+      const result = await signInWithPopup(auth, googleProvider);
+      const user = result.user;
 
-    const googleUser = {
-      firstName: user.displayName,
-      lastName: "",
-      username: user.email.split("@")[0],
-      email: user.email,
-      image: user.photoURL,
-    };
+      const googleUser = {
+        firstName: user.displayName,
+        lastName: "",
+        username: user.email.split("@")[0],
+        email: user.email,
+        image: user.photoURL,
+      };
 
-    loginUser(googleUser);
-    navigate("/home");
+      loginUser(googleUser);
+      navigate("/home");
+    } catch (error) {
+      console.log("Google orqali kirish bekor qilindi:", error.message);
+    }
   };
 
   return (

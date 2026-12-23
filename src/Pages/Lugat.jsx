@@ -173,7 +173,6 @@ export default function Lugat() {
         setOrder(mixed);
         move(0);
     }
-
     function favorite(word) {
         const selected = saved.favorites.includes(word.id);
         return (

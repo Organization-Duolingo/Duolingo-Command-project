@@ -12,13 +12,13 @@ import {
 import { NavLink } from "react-router-dom";
 
 const menu = [
-  { name: "Обучение", to: "/", icon: <FaGraduationCap className="text-[#58cc02]" /> },
-  { name: "Звуки", to: "/voice", icon: <FaVolumeHigh className="text-[#1cb0f6]" /> },
-  { name: "Тренировка", to: "/trenirovka", icon: <FaDumbbell className="text-[#ff9600]" /> },
-  { name: "Рейтинги", to: "/reytinglar", icon: <FaTrophy className="text-[#ffc800]" /> },
-  { name: "Задания", to: "/vazifalar", icon: <FaBullseye className="text-[#ff4b4b]" />, count: 2 },
-  { name: "Магазин", to: "/shop", icon: <FaStore className="text-[#ce82ff]" /> },
-  { name: "Профиль", to: "/profil", icon: <FaUser className="text-[#1cb0f6]" /> },
+  { name: "Обучение", to: "/home", icon: <FaGraduationCap className="text-[#58cc02]" /> },
+  { name: "Звуки", to: "/home/voice", icon: <FaVolumeHigh className="text-[#1cb0f6]" /> },
+  { name: "Тренировка", to: "/home/trenirovka", icon: <FaDumbbell className="text-[#ff9600]" /> },
+  { name: "Рейтинги", to: "/home/reytinglar", icon: <FaTrophy className="text-[#ffc800]" /> },
+  { name: "Задания", to: "/home/vazifalar", icon: <FaBullseye className="text-[#ff4b4b]" />, count: 2 },
+  { name: "Магазин", to: "/home/shop", icon: <FaStore className="text-[#ce82ff]" /> },
+  { name: "Профиль", to: "/home/profil", icon: <FaUser className="text-[#1cb0f6]" /> },
 ];
 
 function Sidebar() {
@@ -34,7 +34,7 @@ function Sidebar() {
           <NavLink
             key={item.name}
             to={item.to}
-            end={item.to === "/"}
+            end={item.to === "/home"}
             className={({ isActive }) =>
               `flex items-center gap-[14px] rounded-[12px] border-[2px] px-[14px] py-[11px] text-[14px] font-extrabold uppercase tracking-wider transition-all ${
                 isActive
