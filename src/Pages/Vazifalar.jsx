@@ -1,6 +1,5 @@
-
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   FaBookOpen,
   FaLock,
@@ -10,6 +9,7 @@ import {
   FaTrophy,
   FaKiwiBird,
 } from "react-icons/fa6";
+import { useUser } from "../Context/UserContext";
 
 const lessons = [
   {
@@ -79,7 +79,6 @@ const lessons = [
     ],
   },
 ];
-
 const STORAGE_KEY = "duolingo_interactive_progress";
 
 function getSavedProgress() {
@@ -93,6 +92,8 @@ function getSavedProgress() {
 
 export default function Vazifalar() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { addXp, addGems } = useUser();
 
   const [progress, setProgress] = useState(getSavedProgress);
   const [activeLesson, setActiveLesson] = useState(null);
@@ -105,6 +106,20 @@ export default function Vazifalar() {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
   }, [progress]);
+
+  useEffect(() => {
+    const lessonName = location.state?.lessonName;
+    if (lessonName) {
+      const foundIndex = lessons.findIndex(
+        (l) => l.title.toLowerCase() === lessonName.toLowerCase()
+      );
+      setActiveLesson(foundIndex !== -1 ? foundIndex : 0);
+      setQuestionIndex(0);
+      setSelected(null);
+      setCorrectAnswers(0);
+      setFinished(false);
+    }
+  }, [location.state]);
 
   const unlocked = Math.min(progress.completed.length, lessons.length - 1);
   const currentLesson = lessons[activeLesson];
@@ -132,6 +147,14 @@ export default function Vazifalar() {
       setResult(newScore);
       setFinished(true);
 
+      const earnedXp = newScore * 10;
+      if (earnedXp > 0 && addXp) {
+        addXp(earnedXp);
+      }
+      if (addGems) {
+        addGems(10);
+      }
+
       setProgress((old) => {
         if (old.completed.includes(activeLesson)) return old;
 
@@ -149,7 +172,7 @@ export default function Vazifalar() {
   function goHome() {
     setActiveLesson(null);
     setFinished(false);
-    navigate("/");
+    navigate("/home");
   }
 
   const percentage = Math.round(
@@ -215,22 +238,20 @@ export default function Vazifalar() {
               return (
                 <div
                   key={lesson.title}
-                  className={`flex items-center gap-4 rounded-2xl border-2 p-4 transition-all ${
-                    isLocked
+                  className={`flex items-center gap-4 rounded-2xl border-2 p-4 transition-all ${isLocked
                       ? "border-[#eeeeee] bg-[#f8f8f8] opacity-60"
                       : isDone
                         ? "border-[#b7eb91] bg-[#f5fff0]"
                         : "border-[#84d8ff] bg-white"
-                  }`}
+                    }`}
                 >
                   <div
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-white ${
-                      isDone
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl text-white ${isDone
                         ? "bg-[#58cc02]"
                         : isLocked
                           ? "bg-[#afafaf]"
                           : "bg-[#1cb0f6]"
-                    }`}
+                      }`}
                   >
                     {isDone ? <FaCheck /> : isLocked ? <FaLock /> : index + 1}
                   </div>
@@ -252,13 +273,12 @@ export default function Vazifalar() {
                   <button
                     disabled={isLocked}
                     onClick={() => startLesson(index)}
-                    className={`shrink-0 rounded-xl border-b-4 px-4 py-2 text-xs font-black transition-all active:translate-y-1 active:border-b-0 ${
-                      isLocked
+                    className={`shrink-0 rounded-xl border-b-4 px-4 py-2 text-xs font-black transition-all active:translate-y-1 active:border-b-0 ${isLocked
                         ? "cursor-not-allowed border-[#dddddd] bg-[#eeeeee] text-[#999999]"
                         : isDone
                           ? "border-[#d9a600] bg-[#ffc800] text-white"
                           : "border-[#45a900] bg-[#58cc02] text-white hover:bg-[#4db800]"
-                    }`}
+                      }`}
                   >
                     {isDone ? "ПОВТОРИТЬ" : isLocked ? <FaLock /> : "НАЧАТЬ"}
                   </button>
@@ -295,7 +315,7 @@ export default function Vazifalar() {
 
           <div className="mb-6 flex items-center gap-2 font-extrabold text-[#ffc800]">
             <FaStar />
-            {result * 10} XP
+            +{result * 10} XP · +10 💎
           </div>
 
           {activeLesson < lessons.length - 1 && (
@@ -312,7 +332,7 @@ export default function Vazifalar() {
 
           <button
             onClick={goHome}
-            className="w-full rounded-xl border-b-4 border-[#45a900] bg-[#58cc02] py-4 font-black text-white transition-all hover:bg-[#4db800] active:translate-y-1 active:border-b-0"
+            className="w-full cursor-pointer rounded-xl border-b-4 border-[#45a900] bg-[#58cc02] py-4 font-black text-white transition-all hover:bg-[#4db800] active:translate-y-1 active:border-b-0"
           >
             OK
           </button>
@@ -322,7 +342,7 @@ export default function Vazifalar() {
           <div className="mb-8 flex items-center justify-between">
             <button
               onClick={() => setActiveLesson(null)}
-              className="text-sm font-black text-[#afafaf] hover:text-[#3c3c3c]"
+              className="cursor-pointer text-sm font-black text-[#afafaf] hover:text-[#3c3c3c]"
             >
               ✕ ВЫХОД
             </button>
@@ -366,11 +386,10 @@ export default function Vazifalar() {
               <button
                 key={option}
                 onClick={() => setSelected(index)}
-                className={`rounded-xl border-2 p-4 text-left font-bold transition-all ${
-                  selected === index
+                className={`cursor-pointer rounded-xl border-2 p-4 text-left font-bold transition-all ${selected === index
                     ? "border-[#1cb0f6] bg-[#ddf4ff] text-[#1cb0f6]"
                     : "border-[#e5e5e5] bg-white text-[#3c3c3c] hover:bg-[#f7f7f7]"
-                }`}
+                  }`}
               >
                 <span className="mr-3 text-[#afafaf]">
                   {String.fromCharCode(65 + index)}.
@@ -384,11 +403,10 @@ export default function Vazifalar() {
             <button
               disabled={selected === null}
               onClick={nextQuestion}
-              className={`flex w-full items-center justify-center gap-2 rounded-xl border-b-4 py-4 font-black text-white transition-all active:translate-y-1 active:border-b-0 ${
-                selected === null
+              className={`flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-b-4 py-4 font-black text-white transition-all active:translate-y-1 active:border-b-0 ${selected === null
                   ? "cursor-not-allowed border-[#dddddd] bg-[#e5e5e5]"
                   : "border-[#45a900] bg-[#58cc02] hover:bg-[#4db800]"
-              }`}
+                }`}
             >
               {questionIndex === 4 ? "ЗАВЕРШИТЬ УРОК" : "ПРОДОЛЖИТЬ"}
               <FaArrowRight />

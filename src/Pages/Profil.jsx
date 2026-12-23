@@ -1,15 +1,6 @@
 import React, { useState } from "react";
-import avatar from "../assets/sardor.webp";
-
-const user = {
-  name: "Сардор Азимов",
-  username: "@sardor_learn",
-  since: "С октября 2025",
-  level: "EN · Уровень A1",
-  streak: 14,
-  gems: "1 420",
-  hearts: 5,
-};
+import { useUser } from "../Context/UserContext";
+import defaultAvatar from "../assets/sardor.webp";
 
 const stats = [
   { icon: "🔥", value: "14 дней", label: "Ударный режим" },
@@ -41,14 +32,67 @@ const friends = [
 ];
 
 const Profil = () => {
-  const [users] = useState([
+  const { user: currentUser, loginUser } = useUser();
+
+  const savedUsers = JSON.parse(localStorage.getItem("users")) || [];
+  const activeUser =
+    currentUser ||
+    JSON.parse(localStorage.getItem("currentUser")) ||
+    savedUsers[savedUsers.length - 1] ||
+    {};
+
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [editFirstName, setEditFirstName] = useState(activeUser.firstName || "");
+  const [editLastName, setEditLastName] = useState(activeUser.lastName || "");
+  const [editUsername, setEditUsername] = useState(activeUser.username || "");
+
+  const fullName =
+    `${activeUser.firstName || ""} ${activeUser.lastName || ""}`.trim() ||
+    "Сардор Азимов";
+
+  const userNameText = activeUser.username
+    ? activeUser.username.startsWith("@")
+      ? activeUser.username
+      : `@${activeUser.username}`
+    : "@sardor_learn";
+
+  const initials =
+    `${activeUser.firstName?.[0] || "С"}${activeUser.lastName?.[0] || "А"}`.toUpperCase();
+
+  const users = [
     { rank: 1, name: "Алина М.", avatar: "АМ", streak: "Серия 21 день", xp: 840, color: "bg-[#2b6c00] text-white" },
     { rank: 2, name: "Тимур К.", avatar: "ТК", streak: "Серия 16 дней", xp: 790, color: "bg-[#00668a] text-white" },
     { rank: 3, name: "Елена В.", avatar: "ЕВ", streak: "Серия 9 дней", xp: 755, color: "bg-[#905a35] text-white" },
-    { rank: 4, name: "Сардор Азимов (Вы)", avatar: "СА", streak: "Серия 14 дней", xp: 725, color: "bg-[#d9e9cd] text-[#507924]", current: true },
+    { rank: 4, name: `${fullName} (Вы)`, avatar: initials, streak: "Серия 14 дней", xp: 725, color: "bg-[#d9e9cd] text-[#507924]", current: true },
     { rank: 5, name: "Дильноза Н.", avatar: "ДН", streak: "Серия 7 дней", xp: 615, color: "bg-[#eeeeee] text-[#777777]" },
     { rank: 11, name: "Игорь П.", avatar: "ИП", streak: "Серия 3 дня", xp: 410, color: "bg-[#eeeeee] text-[#777777]" },
-  ]);
+  ];
+  const handleOpenEdit = () => {
+    setEditFirstName(activeUser.firstName || "");
+    setEditLastName(activeUser.lastName || "");
+    setEditUsername(activeUser.username || "");
+    setIsEditOpen(true);
+  };
+
+  const handleSaveEdit = (e) => {
+    e.preventDefault();
+    const cleanUsername = editUsername.replace(/^@/, "").trim();
+    const updatedUser = {
+      ...activeUser,
+      firstName: editFirstName.trim(),
+      lastName: editLastName.trim(),
+      username: cleanUsername,
+    };
+
+    const updatedUsersList = savedUsers.map((u) =>
+      u.email === activeUser.email && activeUser.email ? updatedUser : u
+    );
+
+    localStorage.setItem("users", JSON.stringify(updatedUsersList));
+    localStorage.setItem("currentUser", JSON.stringify(updatedUser));
+    if (loginUser) loginUser(updatedUser);
+    setIsEditOpen(false);
+  };
 
   const handleInvite = () => {
     navigator.clipboard.writeText(window.location.href);
@@ -59,28 +103,97 @@ const Profil = () => {
     <div className="w-full text-[#1f2a1a]">
       <header className="flex flex-wrap items-center gap-4 border-b border-gray-200 pb-6">
         <div className="h-[68px] w-[68px] overflow-hidden rounded-full border-[3px] border-[#00668a]">
-          <img src={avatar} alt="Sardor" className="h-full w-full object-cover" />
+          <img
+            src={activeUser.image || defaultAvatar}
+            alt={fullName}
+            className="h-full w-full object-cover"
+          />
         </div>
 
         <div className="flex-1">
-          <h1 className="text-xl font-extrabold">{user.name}</h1>
-          <p className="text-xs text-gray-500">{user.username}</p>
+          <h1 className="text-xl font-extrabold">{fullName}</h1>
+          <p className="text-xs text-gray-500">{userNameText}</p>
 
           <div className="mt-2 flex flex-wrap gap-2 text-[11px] font-bold">
             <span className="rounded-md bg-[#f3f8ef] px-2 py-0.5">
-              📅 {user.since}
+              📅 С октября 2025
             </span>
             <span className="rounded-md bg-[#00668a] px-2 py-0.5 text-white">
-              {user.level}
+              EN · Уровень A1
             </span>
           </div>
         </div>
 
-        <button className="cursor-pointer rounded-xl border border-gray-200 px-3 py-2 text-xs font-bold text-[#00668a] hover:bg-gray-50">
+        <button
+          onClick={handleOpenEdit}
+          className="cursor-pointer rounded-xl border border-gray-200 px-3 py-2 text-xs font-bold text-[#00668a] hover:bg-gray-50"
+        >
           ✏️ Изменить
         </button>
       </header>
 
+      {isEditOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <div className="w-full max-w-[380px] rounded-2xl border-2 border-[#e5e5e5] bg-white p-6">
+            <h2 className="mb-4 text-lg font-black text-[#3c3c3c]">
+              Редактировать профиль
+            </h2>
+
+            <form onSubmit={handleSaveEdit} className="flex flex-col gap-3">
+              <div>
+                <label className="mb-1 block text-xs font-extrabold text-gray-500">
+                  Имя
+                </label>
+                <input
+                  required
+                  value={editFirstName}
+                  onChange={(e) => setEditFirstName(e.target.value)}
+                  className="input input-bordered w-full rounded-xl border-2 bg-[#f7f7f7] font-bold"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-extrabold text-gray-500">
+                  Фамилия
+                </label>
+                <input
+                  value={editLastName}
+                  onChange={(e) => setEditLastName(e.target.value)}
+                  className="input input-bordered w-full rounded-xl border-2 bg-[#f7f7f7] font-bold"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-extrabold text-gray-500">
+                  Username
+                </label>
+                <input
+                  required
+                  value={editUsername}
+                  onChange={(e) => setEditUsername(e.target.value)}
+                  className="input input-bordered w-full rounded-xl border-2 bg-[#f7f7f7] font-bold"
+                />
+              </div>
+
+              <div className="mt-3 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsEditOpen(false)}
+                  className="w-1/2 cursor-pointer rounded-xl border-2 border-[#e5e5e5] py-2.5 text-xs font-extrabold uppercase text-gray-500 hover:bg-gray-50"
+                >
+                  Отмена
+                </button>
+                <button
+                  type="submit"
+                  className="w-1/2 cursor-pointer rounded-xl border-b-4 border-[#46a302] bg-[#58cc02] py-2.5 text-xs font-extrabold uppercase text-white hover:brightness-105 active:translate-y-[2px]"
+                >
+                  Сохранить
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
       <h2 className="mb-3 mt-6 font-extrabold">Статистика</h2>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -189,9 +302,8 @@ const Profil = () => {
         {users.map((item) => (
           <div
             key={item.rank}
-            className={`flex items-center justify-between rounded-xl border p-4 ${
-              item.current ? "border-[#b5d69c] bg-[#f3f8ef]" : "border-gray-200"
-            }`}
+            className={`flex items-center justify-between rounded-xl border p-4 ${item.current ? "border-[#b5d69c] bg-[#f3f8ef]" : "border-gray-200"
+              }`}
           >
             <div className="flex items-center gap-3">
               <h2 className="w-5 font-bold">{item.rank}</h2>
